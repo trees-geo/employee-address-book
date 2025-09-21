@@ -1,7 +1,9 @@
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { Box, Button, InputAdornment, TextField } from "@mui/material";
+import { useAppContext } from "../../context/App.Context";
 
-export const DisplayEmployee = ({ state, handleProcess}) => {
+export const DisplayEmployee = ({handleProcess}) => {
+  const {appState: state} = useAppContext();
   return (
     <Box
       sx={{

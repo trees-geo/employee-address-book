@@ -9,6 +9,7 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { styled } from "@mui/material/styles";
 import Badge from "@mui/material/Badge";
 import { useState } from "react";
+import { useAppContext } from "../../context/App.Context";
 
 const StyledBadge = styled(Badge)(({ theme }) => ({
   "& .MuiBadge-badge": {
@@ -28,9 +29,12 @@ const StyledBadge = styled(Badge)(({ theme }) => ({
   },
 }));
 
-export const EmployeeProfile = ({ employee, setProcess, dispatch }) => {
+export const EmployeeProfile = () => {
+  const { employee, setProcess, dispatcher } = useAppContext();
+
   const [checked, setChecked] = useState(false);
   const [edit, setEdit] = useState(false);
+
   const handleChange = () => {
     setChecked((p) => !p);
   };
@@ -38,8 +42,10 @@ export const EmployeeProfile = ({ employee, setProcess, dispatch }) => {
   
   const handleSubmit = () =>{
     console.log(employee);
-    dispatch({type:"EDIT_EMPLOYEE", payload: employee})
+    dispatcher({type:"EDIT_EMPLOYEE", payload: employee})
   }
+
+
   return (
     <>
       <Box

@@ -1,16 +1,11 @@
 import axios from "axios";
-import { useEffect, useReducer, useState } from "react";
+import {  useEffect } from "react";
 import { DisplayEmployee } from "./components/display/displayEmployee";
 import { EmployeeProfile } from "./components/profile/EmployeeProfile";
+import { useAppContext } from './context/App.Context';
 
 function App() {
-  const [process, setProcess] = useState(false);
-  const [employee, setEmployee] = useState(null);
-
-
-  // useEffect(()=>{
-  //   console.log({employee, process})
-  // },[process, employee])
+  const {dispatcher, process, setProcess, setEmployee} = useAppContext();
 
   const handleProcess = (emp) => {
     // console.log(emp)
@@ -18,25 +13,10 @@ function App() {
     setEmployee(JSON.parse(JSON.stringify(emp)))
   };
 
-  const reducer = (state, action) => {
-    const { type, payload } = action;
-    switch (type) {
-      case "ALL_USERS":
-        return payload;
-      case "EDIT_EMPLOYEE":
-        return state.map((emp)=>emp.employee_id==payload.employee_id?{...payload}:emp)
-      default:
-        return state;
-    }
-  };
-
-  const [state, dispatch] = useReducer(reducer, []);
-
   useEffect(() => {
     axios
       .get("http://localhost:5173/data.json")
       .then((response) => {
-        
         const initialData = response.data.map((eachObj) => {
           const {
             employee_id,
@@ -59,22 +39,18 @@ function App() {
             bank_account_number,
           };
         });
-        dispatch({ type: "ALL_USERS", payload: initialData });
+        dispatcher({ type: "INIT_DATA", payload: initialData });
       })
       .catch((e) => {
         console.log(e);
       });
-  }, []);
+  }, [dispatcher]);
   // console.log(process);
 
-   console.log({state, employee, process})
   return !process ? (
-    <DisplayEmployee
-      state={state}
-      handleProcess={handleProcess}
-    />
+    <DisplayEmployee handleProcess={handleProcess}/>
   ) : (
-    <EmployeeProfile employee={employee} setProcess={setProcess} dispatch={dispatch} />
+    <EmployeeProfile/>
   );
 }
 
